@@ -33,7 +33,6 @@ const Clock: React.FC = () => {
     { text: "Day", radius: radii.day, color: "#F472B6" },
   ];
 
-  // Pointer configuration: each pointer points inward at the top (12 o'clock)
   const pointers = [
     { radius: radii.greatYear, color: "#FFD700" },
     { radius: radii.year, color: "#4A9EFF" },
@@ -48,11 +47,11 @@ const Clock: React.FC = () => {
         viewBox={`0 0 ${size} ${size}`}
         width="100%"
         height="100%"
-        className="max-w-3xl"
+        className="max-w-full max-h-full"
         style={{ fontFamily: "var(--font-inter), sans-serif" }}
+        preserveAspectRatio="xMidYMid meet"
       >
         <defs>
-          {/* Glow filter */}
           <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow
               dx="0"
@@ -63,7 +62,6 @@ const Clock: React.FC = () => {
             />
           </filter>
 
-          {/* Gradients for rings */}
           <linearGradient
             id="gradGreatYear"
             x1="0%"
@@ -91,17 +89,14 @@ const Clock: React.FC = () => {
             <stop offset="100%" stopColor="#DB2777" stopOpacity="0.4" />
           </linearGradient>
 
-          {/* Center glow */}
           <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0.15" />
             <stop offset="100%" stopColor="#000000" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* Background glow */}
         <circle cx={cx} cy={cy} r={size / 2} fill="url(#centerGlow)" />
 
-        {/* Rings with glow filter */}
         <g filter="url(#glow)">
           <GreatYearRing
             angle={greatYearAngle}
@@ -119,11 +114,11 @@ const Clock: React.FC = () => {
         <g strokeWidth="2">
           {pointers.map(({ radius, color }) => {
             const x = cx;
-            const y = cy - radius + 6; // slightly inward from the ring edge
+            const y = cy - radius + 6;
             return (
               <polygon
                 key={color}
-                points={`${x - 2},${y - 2} ${x + 2},${y - 2} ${x},${y + 1}`}
+                points={`${x - 2},${y - 3} ${x + 2},${y - 3} ${x},${y + 1}`}
                 fill={color}
                 stroke={color}
                 strokeWidth="1"
