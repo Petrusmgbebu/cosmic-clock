@@ -105,7 +105,13 @@ const Clock: React.FC = () => {
             cy={cy}
           />
           <YearRing angle={yearAngle} radius={radii.year} cx={cx} cy={cy} />
-          <MonthRing angle={monthAngle} radius={radii.month} cx={cx} cy={cy} />
+          <MonthRing
+            angle={monthAngle}
+            radius={radii.month}
+            cx={cx}
+            cy={cy}
+            now={now}
+          />
           <WeekRing angle={weekAngle} radius={radii.week} cx={cx} cy={cy} />
           <DayRing angle={dayAngle} radius={radii.day} cx={cx} cy={cy} />
         </g>

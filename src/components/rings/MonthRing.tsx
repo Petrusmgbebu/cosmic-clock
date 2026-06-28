@@ -1,17 +1,52 @@
 import React from "react";
+import { getWeek } from "date-fns";
 
 interface MonthRingProps {
   angle: number;
   radius: number;
   cx: number;
   cy: number;
+  now?: Date;
 }
 
-const MonthRing: React.FC<MonthRingProps> = ({ angle, radius, cx, cy }) => {
+const MonthRing: React.FC<MonthRingProps> = ({
+  angle,
+  radius,
+  cx,
+  cy,
+  now,
+}) => {
   const circumference = 2 * Math.PI * radius;
   const tickCount = 5;
   const tickLength = 8;
-  const weekNumbers = ["W1", "W2", "W3", "W4", "W5"];
+
+  // Get current week of year
+  const currentDate = now || new Date();
+  const firstDayOfMonth = new Date(
+    currentDate.getFullYear(),
+    currentDate.getMonth(),
+    1,
+  );
+  const firstWeekOfMonth = getWeek(firstDayOfMonth);
+  const lastDayOfMonth = new Date(
+    currentDate.getFullYear(),
+    currentDate.getMonth() + 1,
+    0,
+  );
+  const lastWeekOfMonth = getWeek(lastDayOfMonth);
+
+  // Calculate weeks in this month
+  let weeksInMonth = lastWeekOfMonth - firstWeekOfMonth + 1;
+  if (weeksInMonth < 4) weeksInMonth = 4;
+  if (weeksInMonth > 5) weeksInMonth = 5;
+
+  // Explicitly type weekNumbers as number[]
+  const weekNumbers: number[] = [];
+  for (let i = 0; i < weeksInMonth; i++) {
+    let weekNum = firstWeekOfMonth + i;
+    if (weekNum > 52) weekNum = weekNum - 52;
+    weekNumbers.push(weekNum);
+  }
 
   const baseTickAngle = (i: number) => (i / tickCount) * 360 - 90;
 
@@ -56,19 +91,20 @@ const MonthRing: React.FC<MonthRingProps> = ({ angle, radius, cx, cy }) => {
         const labelRadius = radius - tickLength - 14;
         const lx = cx + labelRadius * Math.cos(rad);
         const ly = cy + labelRadius * Math.sin(rad);
+        const weekNum = weekNumbers[i % weekNumbers.length];
         return (
           <text
             key={i}
             x={lx}
             y={ly}
             fill="#34D399"
-            fontSize="12"
+            fontSize="11"
             fontFamily="sans-serif"
             textAnchor="middle"
             dominantBaseline="central"
             style={{ textShadow: "0 0 6px rgba(0,0,0,0.8)" }}
           >
-            {weekNumbers[i]}
+            W{weekNum}
           </text>
         );
       })}
