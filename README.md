@@ -4,7 +4,7 @@
 
 The Cosmic Clock is an interactive visualization that shows you where you exist across multiple layers of time — from the 24-hour day to the 24,000-year Great Year.
 
-![Cosmic Clock Screenshot](https://via.placeholder.com/800x400?text=Cosmic+Clock+Screenshot)
+![Cosmic Clock Screenshot](./screenshot.png)
 
 ## ✨ Features
 
